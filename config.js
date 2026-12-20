@@ -5,7 +5,7 @@
  * =========================================================================
  */
 
-const APP_VERSION = 'v2.1.1';
+const APP_VERSION = 'v2.1.2';
 const APP_UPDATED = '2026-12-20';
 const ENTITY_ID = 'ENT-TWP';
 
@@ -235,4 +235,12 @@ function showPinError(msg = 'รหัสผ่านไม่ถูกต้อ
 
 function hidePinError() {
   hideFormError('pinErrorMessage');
+}
+
+function openPdpaModal() {
+  document.getElementById('pdpaModal')?.classList.remove('hidden');
+}
+
+function closePdpaModal() {
+  document.getElementById('pdpaModal')?.classList.add('hidden');
 }

@@ -601,7 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     ['resultModal', 'studentModal', 'teacherAuthModal', 'teacherDashboardModal',
-      'certificateModal', 'teacherFeedbackModal', 'feedbackLookupModal'].forEach(id => {
+      'certificateModal', 'teacherFeedbackModal', 'feedbackLookupModal', 'pdpaModal'].forEach(id => {
       document.getElementById(id)?.classList.add('hidden');
     });
   }

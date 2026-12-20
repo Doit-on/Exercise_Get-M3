@@ -1,8 +1,8 @@
 {
   "appName": "Get INVOLVED! M.3 Online Exercise & E-Certificate",
   "entityId": "ENT-TWP",
-  "appVersion": "v2.1.1",
+  "appVersion": "v2.1.2",
   "updatedAt": "2026-12-20",
   "timezone": "Asia/Bangkok",
-  "lifecycleStage": "Staging"
+  "lifecycleStage": "Production"
 }

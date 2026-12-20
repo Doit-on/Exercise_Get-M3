@@ -1,5 +1,5 @@
 # Get INVOLVED! ม.3 — แบบฝึกหัดภาษาอังกฤษออนไลน์ (TWP)
-### เวอร์ชัน v2.1.1 (2026-12-20) — TWP nex Brand, Flat-Root & Hardened Security
+### เวอร์ชัน v2.1.2 (2026-12-20) — TWP nex Brand, Flat-Root, Hardened Security & PDPA Notice
 
 ระบบแบบฝึกหัดออนไลน์ระดับชั้นมัธยมศึกษาปีที่ 3 (Unit 5 - Unit 8, รวม 62 ข้อ) พร้อมระบบบัญชีนักเรียน, เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) และ Teacher Dashboard เชื่อมต่อ Google Sheets (`TWP_GetInvolved_M3_Database`)
 

@@ -6,7 +6,7 @@
  */
 
 const twpCertLogoImage = new Image();
-twpCertLogoImage.src = 'twp-nex-logo.png?v=2.1.1';
+twpCertLogoImage.src = 'twp-nex-logo.png?v=2.1.2';
 
 function getProgressiveRevealedName(fullName, completedUnitsCount, totalUnits = 4) {
   if (!fullName || !fullName.trim()) {
