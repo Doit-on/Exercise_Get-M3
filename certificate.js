@@ -6,7 +6,7 @@
  */
 
 const twpCertLogoImage = new Image();
-twpCertLogoImage.src = 'assets/twp-logo.png';
+twpCertLogoImage.src = 'twp-nex-logo.png?v=2.1.1';
 
 function getProgressiveRevealedName(fullName, completedUnitsCount, totalUnits = 4) {
   if (!fullName || !fullName.trim()) {
@@ -81,10 +81,15 @@ async function generateCertificateCanvas(certData) {
     ctx.stroke();
   });
 
-  // 3. Top TWP Logo
-  const drawLogo = (img) => ctx.drawImage(img, (w - 82) / 2, 54, 82, 82);
+  // 3. Top TWP nex Logo (Preserving 3:1 Landscape Aspect Ratio)
+  const drawLogo = (img) => {
+    const ratio = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 3;
+    const logoH = 54;
+    const logoW = Math.round(logoH * ratio);
+    ctx.drawImage(img, (w - logoW) / 2, 66, logoW, logoH);
+  };
   if (twpCertLogoImage.complete && twpCertLogoImage.naturalWidth > 0) drawLogo(twpCertLogoImage);
-  else twpCertLogoImage.onload = () => drawLogo(twpCertLogoImage);
+  else twpCertLogoImage.onload = () => { drawLogo(twpCertLogoImage); drawSealLogo(twpCertLogoImage); };
 
   // 4. Company & Award Titles (Single-family Sarabun for zero floating vowels)
   ctx.textAlign = 'center';
@@ -212,14 +217,18 @@ async function generateCertificateCanvas(certData) {
   ctx.arc(sealX, sealY, sealR - 6, 0, Math.PI * 2);
   ctx.fill();
 
-  const drawSealLogo = (img) => ctx.drawImage(img, sealX - 22, sealY - 34, 44, 44);
+  const drawSealLogo = (img) => {
+    const ratio = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 3;
+    const sW = 72;
+    const sH = Math.round(sW / ratio);
+    ctx.drawImage(img, sealX - sW / 2, sealY - sH / 2 - 12, sW, sH);
+  };
   if (twpCertLogoImage.complete && twpCertLogoImage.naturalWidth > 0) drawSealLogo(twpCertLogoImage);
-  else twpCertLogoImage.onload = () => drawSealLogo(twpCertLogoImage);
 
   ctx.fillStyle = '#92400e';
   ctx.font = 'bold 10px Sarabun, sans-serif';
-  ctx.fillText('TWP OFFICIAL SEAL', sealX, sealY + 22);
-  ctx.fillText(`VERIFIED ${thaiYear}`, sealX, sealY + 35);
+  ctx.fillText('TWP NEX OFFICIAL', sealX, sealY + 20);
+  ctx.fillText(`VERIFIED ${thaiYear}`, sealX, sealY + 34);
 }
 
 function openCertificateModal(customCert = null) {

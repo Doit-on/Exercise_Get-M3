@@ -1,5 +1,5 @@
 # Get INVOLVED! ม.3 — แบบฝึกหัดภาษาอังกฤษออนไลน์ (TWP)
-### เวอร์ชัน v2.1.0 (2026-12-20) — Hardened Security & Modular Architecture
+### เวอร์ชัน v2.1.1 (2026-12-20) — TWP nex Brand, Flat-Root & Hardened Security
 
 ระบบแบบฝึกหัดออนไลน์ระดับชั้นมัธยมศึกษาปีที่ 3 (Unit 5 - Unit 8, รวม 62 ข้อ) พร้อมระบบบัญชีนักเรียน, เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) และ Teacher Dashboard เชื่อมต่อ Google Sheets (`TWP_GetInvolved_M3_Database`)
 
@@ -7,16 +7,10 @@
 
 ## โครงสร้างไฟล์ (Modular Profile A — Zero Build)
 
-### ฝั่งเว็บแอป (อัปโหลดขึ้น GitHub Pages — อยู่ใน `deploy_github.zip`)
-- `index.html` — หน้าหลัก (มี CSP, Sarabun + Source Code Pro, `?v=2.1.0`)
-- `404.html`, `.nojekyll`, `version.json`, `students_roster_template.csv`
-- `assets/twp-logo.png`, `assets/get-involved-logo.png`, `assets/xlsx.full.min.js`
-- `assets/js/config.js` — ตั้งค่า, `escapeHtml()`, `callGasPost/Get()` (30s Timeout)
-- `assets/js/units-data.js` — คลังข้อสอบ ม.3 Unit 5-8 (Part 1 ภาษาอังกฤษล้วน)
-- `assets/js/exercise.js` — ระบบทำแบบฝึกหัด, ตรวจคะแนน, Offline Queue
-- `assets/js/auth.js` — ระบบบัญชีนักเรียน (ยืนยันผ่าน GAS + `studentToken`)
-- `assets/js/certificate.js` — ระบบวาดและดาวน์โหลด E-Certificate ม.3
-- `assets/js/teacher.js` — ระบบครู (Server PIN Auth + Teacher Token + Excel Import)
+### ฝั่งเว็บแอป (อัปโหลดหน้าแรก GitHub Pages — อยู่ใน `deploy_github.zip`)
+- `index.html`, `404.html`, `.nojekyll`, `version.json`, `students_roster_template.csv`
+- `twp-nex-logo.png`, `xlsx.full.min.js`
+- `config.js`, `units-data.js`, `exercise.js`, `auth.js`, `certificate.js`, `teacher.js`
 
 ### ฝั่ง Google Apps Script (วางใน Apps Script เท่านั้น — ห้ามอัปขึ้น GitHub)
 - `gas/Code.gs` — Config, `setupAllSheets`, `doGet` (`pingHealth`), `doPost` Router

@@ -398,7 +398,7 @@ function parseUploadedExcelFile(file) {
   const reader = new FileReader();
   reader.onload = (evt) => {
     try {
-      if (typeof XLSX === 'undefined') throw new Error('ไม่พบไลบรารี SheetJS (assets/xlsx.full.min.js)');
+      if (typeof XLSX === 'undefined') throw new Error('ไม่พบไลบรารี SheetJS (xlsx.full.min.js)');
       const wb = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
       stagedImportStudents = rows.map((r, idx) => {
